@@ -70,6 +70,8 @@ The Liberty application XML tells Liberty how to run the WAR. Supply it in one o
 - `applicationXml`, inline in the `pom.xml` (used by this sample).
 - `applicationXmlLocation`, the path to a file.
 
+> **Note:** The `location` attribute in `<application>` must match `<id>.war` (for example, `<application id="myapp" location="myapp.war" ...>`). The server saves the uploaded WAR as `apps/<id>.war`, so a mismatched location will prevent Liberty from finding and starting the application.
+
 ## Troubleshooting
 
 - `401`: the user ID, password, token or certificate was rejected, or the authentication mode on the server doesn't match.
