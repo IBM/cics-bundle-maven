@@ -19,16 +19,11 @@ File buildLog = new File(basedir, 'build.log')
 
 assert buildLog.exists()
 // Deployment with <insecure> set
-assert buildLog.text.contains("""\
-(deploy-with-insecure) @ test-bundle-deploy-insecure ---
-[INFO] Deploying test-app-bundle-0.0.1-SNAPSHOT.zip to https://localhost:${wiremockPort} into region cicsplex/region
-[INFO] Bundle deployed
-""")
+assert buildLog.text.contains("[INFO] Deploying test-app-bundle-0.0.1-SNAPSHOT.zip to https://localhost:${wiremockPort} into region cicsplex/region")
+assert buildLog.text.contains("[INFO] Bundle deployed")
 
 // Deployment without <insecure> set
-assert buildLog.text.contains("""\
-(deploy-and-fail-because-self-signed) @ test-bundle-deploy-insecure ---
-[INFO] Deploying test-app-bundle-0.0.1-SNAPSHOT.zip to https://localhost:${wiremockPort} into region cicsplex/region
-[INFO] ------------------------------------------------------------------------
-[ERROR] BUILD FAILURE
-""")
+assert buildLog.text.contains("[ERROR] Failed to execute goal com.ibm.cics:cics-bundle-maven-plugin:")
+assert buildLog.text.contains("deploy (deploy-and-fail-because-self-signed) on project test-bundle-deploy-insecure")
+assert buildLog.text.contains("PKIX path building failed")
+assert buildLog.text.contains("Caused by: org.apache.maven.plugin.MojoExecutionException:")

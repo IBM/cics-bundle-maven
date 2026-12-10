@@ -1,5 +1,14 @@
 name: Build
-on: [ push, pull_request ]
+on:
+  push:
+    branches:
+      - main
+      - '[0-9]*.x'    # Matches 1.x, 2.x, 3.x, 10.x, etc.
+  pull_request:
+    branches:
+      - main
+      - '[0-9]*.x'
+
 jobs:
 
   build:
@@ -23,7 +32,7 @@ jobs:
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
       
       - name: Build and deploy with Maven
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/1.x'
+        if: github.ref == 'refs/heads/main' || endsWith(github.ref, '.x')
         run: mvn -Dstyle.color=always -B -U -P sign deploy
         env:
           OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
@@ -31,7 +40,7 @@ jobs:
           MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
       
       - name: Build with Maven
-        if: github.ref != 'refs/heads/main' && github.ref != 'refs/heads/1.x'
+        if: github.ref != 'refs/heads/main' && !endsWith(github.ref, '.x')
         run: mvn -Dstyle.color=always -B -U verify
 
       - name: Build site
