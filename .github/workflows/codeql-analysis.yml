@@ -14,10 +14,13 @@ name: "CodeQL"
 
 on:
   push:
-    branches: [ main, "*" ]
+    branches:
+      - main
+      - '[0-9]*.x'    # Matches 1.x, 2.x, 3.x, 10.x, etc.
   pull_request:
-    # The branches below must be a subset of the branches above
-    branches: [ main, "*" ]
+    branches:
+      - main
+      - '[0-9]*.x'
   schedule:
     - cron: '45 18 * * 0'
 
